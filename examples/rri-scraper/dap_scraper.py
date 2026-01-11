@@ -162,11 +162,25 @@ class DAPScraper:
             print(f"❌ Login error: {e}")
             return False
 
-    def _get_date_range(self, days_back: int = 7) -> str:
-        """Generate date range string for API calls."""
-        end_date = datetime.now()
-        start_date = end_date - timedelta(days=days_back)
-        return f"{start_date.strftime('%d/%m/%Y')} 00:00 - {end_date.strftime('%d/%m/%Y')} 23:59"
+    def _get_date_range(
+        self, days_back: int = 7, start_date: str = None, end_date: str = None
+    ) -> str:
+        """Generate date range string for API calls.
+
+        Args:
+            days_back: Number of days back from today (used if start_date/end_date not provided)
+            start_date: Optional start date in format 'DD/MM/YYYY'
+            end_date: Optional end date in format 'DD/MM/YYYY'
+
+        Returns:
+            Date range string in format 'DD/MM/YYYY HH:MM - DD/MM/YYYY HH:MM'
+        """
+        if start_date and end_date:
+            return f"{start_date} 00:00 - {end_date} 23:59"
+
+        end = datetime.now()
+        start = end - timedelta(days=days_back)
+        return f"{start.strftime('%d/%m/%Y')} 00:00 - {end.strftime('%d/%m/%Y')} 23:59"
 
     def _make_api_request(
         self, endpoint: str, params: Dict[str, Any] = None
@@ -193,14 +207,28 @@ class DAPScraper:
             print(f"   ❌ API error for {endpoint}: {e}")
             return None
 
-    def scrape_weblytic(self, satker: str = None, days_back: int = 7) -> Dict[str, Any]:
-        """Scrape website portal analytics (weblytic endpoints)."""
+    def scrape_weblytic(
+        self,
+        satker: str = None,
+        days_back: int = 7,
+        start_date: str = None,
+        end_date: str = None,
+    ) -> Dict[str, Any]:
+        """Scrape website portal analytics (weblytic endpoints).
+
+        Args:
+            satker: SATKER code to filter by. If None or empty string, fetches all regions.
+            days_back: Number of days back from today (used if start_date/end_date not provided)
+            start_date: Optional start date in format 'DD/MM/YYYY'
+            end_date: Optional end date in format 'DD/MM/YYYY'
+        """
         print("\n📊 Scraping Website Portal Analytics...")
 
         params = {
-            "date_range": self._get_date_range(days_back),
+            "date_range": self._get_date_range(days_back, start_date, end_date),
             "time_span": "auto",
         }
+        # Only add satker param if provided - omit for "All Regions"
         if satker:
             params["satker"] = satker
 
@@ -218,15 +246,29 @@ class DAPScraper:
         return results
 
     def scrape_streaming(
-        self, satker: str = None, port: str = None, days_back: int = 7
+        self,
+        satker: str = None,
+        port: str = None,
+        days_back: int = 7,
+        start_date: str = None,
+        end_date: str = None,
     ) -> Dict[str, Any]:
-        """Scrape audio streaming analytics."""
+        """Scrape audio streaming analytics.
+
+        Args:
+            satker: SATKER code to filter by. If None or empty string, fetches all regions.
+            port: Optional port filter
+            days_back: Number of days back from today (used if start_date/end_date not provided)
+            start_date: Optional start date in format 'DD/MM/YYYY'
+            end_date: Optional end date in format 'DD/MM/YYYY'
+        """
         print("\n🎵 Scraping Audio Streaming Analytics...")
 
         params = {
-            "date_range": self._get_date_range(days_back),
+            "date_range": self._get_date_range(days_back, start_date, end_date),
             "time_span": "auto",
         }
+        # Only add satker param if provided - omit for "All Regions"
         if satker:
             params["satker"] = satker
         if port:
@@ -246,13 +288,24 @@ class DAPScraper:
         return results
 
     def scrape_google_analytics(
-        self, domain: str = "rricoid", days_back: int = 7
+        self,
+        domain: str = "rricoid",
+        days_back: int = 7,
+        start_date: str = None,
+        end_date: str = None,
     ) -> Dict[str, Any]:
-        """Scrape Google Analytics integration data."""
+        """Scrape Google Analytics integration data.
+
+        Args:
+            domain: Domain to fetch analytics for
+            days_back: Number of days back from today (used if start_date/end_date not provided)
+            start_date: Optional start date in format 'DD/MM/YYYY'
+            end_date: Optional end date in format 'DD/MM/YYYY'
+        """
         print("\n📊 Scraping Google Analytics Data...")
 
         params = {
-            "date_range": self._get_date_range(days_back),
+            "date_range": self._get_date_range(days_back, start_date, end_date),
             "domain": domain,
             "size": 100,
         }
@@ -315,23 +368,47 @@ class DAPScraper:
             print(f"   ❌ SimilarWeb error: {e}")
             return None
 
-    def scrape_all(self, satker: str = None, days_back: int = 7) -> Dict[str, Any]:
-        """Scrape all analytics data."""
+    def scrape_all(
+        self,
+        satker: str = None,
+        days_back: int = 7,
+        start_date: str = None,
+        end_date: str = None,
+    ) -> Dict[str, Any]:
+        """Scrape all analytics data.
+
+        Args:
+            satker: SATKER code to filter by. If None or empty string, fetches all regions.
+            days_back: Number of days back from today (used if start_date/end_date not provided)
+            start_date: Optional start date in format 'DD/MM/YYYY' (e.g., '01/01/2026')
+            end_date: Optional end date in format 'DD/MM/YYYY' (e.g., '31/01/2026')
+        """
         if not self.logged_in:
             if not self.login():
                 return None
 
         print("\n" + "=" * 60)
         print("🚀 Starting Full Analytics Scrape")
+        if start_date and end_date:
+            print(f"📅 Date Range: {start_date} - {end_date}")
+        else:
+            print(f"📅 Date Range: Last {days_back} days")
+        print(f"🌍 Region: {satker if satker else 'All Regions'}")
         print("=" * 60)
 
         all_data = {
             "scraped_at": datetime.now().isoformat(),
             "date_range_days": days_back,
-            "satker": satker,
-            "weblytic": self.scrape_weblytic(satker, days_back),
-            "streaming": self.scrape_streaming(satker, days_back=days_back),
-            "google_analytics": self.scrape_google_analytics(days_back=days_back),
+            "start_date": start_date,
+            "end_date": end_date,
+            "satker": satker if satker else "all",
+            "weblytic": self.scrape_weblytic(satker, days_back, start_date, end_date),
+            "streaming": self.scrape_streaming(
+                satker, days_back=days_back, start_date=start_date, end_date=end_date
+            ),
+            "google_analytics": self.scrape_google_analytics(
+                days_back=days_back, start_date=start_date, end_date=end_date
+            ),
             "similar_web": self.scrape_similar_web(),
         }
 
@@ -385,14 +462,66 @@ class DAPScraper:
         return filepath
 
 
+def parse_args():
+    """Parse command line arguments."""
+    import argparse
+
+    parser = argparse.ArgumentParser(
+        description="DAP RRI Analytics Scraper - Scrape analytics data from dap.rri.go.id",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog="""
+Examples:
+  # Scrape all regions for the last 7 days
+  python dap_scraper.py
+  
+  # Scrape all regions for a specific date range (matching dashboard filter)
+  python dap_scraper.py --start-date 01/01/2026 --end-date 31/01/2026
+  
+  # Scrape a specific region
+  python dap_scraper.py --satker jakarta
+  
+  # Scrape specific region with date range
+  python dap_scraper.py --satker surabaya --start-date 01/01/2026 --end-date 15/01/2026
+  
+  # Test mode (limited scope)
+  python dap_scraper.py --test
+        """,
+    )
+
+    parser.add_argument(
+        "--start-date",
+        type=str,
+        help="Start date in DD/MM/YYYY format (e.g., 01/01/2026)",
+    )
+    parser.add_argument(
+        "--end-date", type=str, help="End date in DD/MM/YYYY format (e.g., 31/01/2026)"
+    )
+    parser.add_argument(
+        "--days-back",
+        type=int,
+        default=7,
+        help="Number of days back from today (default: 7, ignored if start-date/end-date provided)",
+    )
+    parser.add_argument(
+        "--satker",
+        type=str,
+        default=None,
+        help="SATKER/Region code to filter by. Leave empty for 'All Regions'",
+    )
+    parser.add_argument(
+        "--test", action="store_true", help="Run in test mode (limited scope)"
+    )
+
+    return parser.parse_args()
+
+
 def main():
     """Main entry point."""
+    args = parse_args()
+
     print("=" * 60)
     print("🔍 DAP RRI Analytics Scraper")
     print("=" * 60)
-
-    # Check for test mode
-    test_mode = "--test" in sys.argv
 
     # Create scraper
     scraper = DAPScraper(EMAIL, PASSWORD)
@@ -403,15 +532,25 @@ def main():
         sys.exit(1)
 
     # Scrape all data
-    if test_mode:
+    if args.test:
         print("\n🧪 Running in TEST mode (limited scope)")
         data = {
             "scraped_at": datetime.now().isoformat(),
             "mode": "test",
-            "weblytic": scraper.scrape_weblytic(days_back=1),
+            "weblytic": scraper.scrape_weblytic(
+                satker=args.satker,
+                days_back=args.days_back,
+                start_date=args.start_date,
+                end_date=args.end_date,
+            ),
         }
     else:
-        data = scraper.scrape_all(days_back=7)
+        data = scraper.scrape_all(
+            satker=args.satker,
+            days_back=args.days_back,
+            start_date=args.start_date,
+            end_date=args.end_date,
+        )
 
     if data:
         # Save results
