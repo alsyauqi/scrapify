@@ -557,11 +557,25 @@ def main():
         json_path = scraper.save_to_json(data)
         csv_path = scraper.save_summary_csv(data)
 
+        # Export to Excel
+        try:
+            from json_to_excel import convert_json_to_excel
+
+            excel_path = convert_json_to_excel(json_path)
+        except ImportError:
+            print("⚠️  json_to_excel module not found. Skipping Excel export.")
+            excel_path = None
+        except Exception as e:
+            print(f"⚠️  Excel export failed: {e}")
+            excel_path = None
+
         print("\n" + "=" * 60)
         print("✅ Scraping Complete!")
         print("=" * 60)
-        print(f"📁 JSON: {json_path}")
-        print(f"📁 CSV:  {csv_path}")
+        print(f"📁 JSON:  {json_path}")
+        print(f"📁 CSV:   {csv_path}")
+        if excel_path:
+            print(f"📁 Excel: {excel_path}")
     else:
         print("\n❌ Scraping failed.")
         sys.exit(1)
