@@ -34,7 +34,12 @@ SCOPES = [
 ]
 
 # Provide the name of your key file here
-KEY_FILE_NAMES = ["service_account.json", "credentials.json", "key.json"]
+KEY_FILE_NAMES = [
+    "service_account.json",
+    "credentials.json",
+    "key.json",
+    "my-project-44457-a72e7326a0a5.json",
+]
 
 # Target Sheet URL
 SHEET_URL = "https://docs.google.com/spreadsheets/d/1adBiv_zSpTn2ZAzItFtwpNNwTz34U-zE1qjKeaUbQdE/edit?gid=0#gid=0"

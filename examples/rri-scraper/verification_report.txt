@@ -1,0 +1,100 @@
+============================================================
+RRI DAP Data Accuracy Verification
+============================================================
+Date Range: Last 7 days
+Samples to verify: 7
+
+Login successful
+
+
+============================================================
+Verifying: JAKARTA
+Expected Region: JAKARTA & JAWA BARAT
+============================================================
+Data Retrieved:
+   Pageviews:       2,121
+   Sessions:        1,438
+   New Users:       681
+   Returning Users: 744
+Data looks consistent
+
+============================================================
+Verifying: BANDUNG
+Expected Region: JAKARTA & JAWA BARAT
+============================================================
+Data Retrieved:
+   Pageviews:       3,188
+   Sessions:        2,290
+   New Users:       861
+   Returning Users: 1,415
+Data looks consistent
+
+============================================================
+Verifying: SURABAYA
+Expected Region: JAWA TIMUR
+============================================================
+Data Retrieved:
+   Pageviews:       8,442
+   Sessions:        7,531
+   New Users:       3,542
+   Returning Users: 3,982
+Data looks consistent
+
+============================================================
+Verifying: SEMARANG
+Expected Region: JAWA TENGAH
+============================================================
+Data Retrieved:
+   Pageviews:       2,385
+   Sessions:        1,575
+   New Users:       684
+   Returning Users: 879
+Data looks consistent
+
+============================================================
+Verifying: BANDARLAMPUNG
+Expected Region: LAMPUNG & BANTEN
+============================================================
+Data Retrieved:
+   Pageviews:       0
+   Sessions:        0
+   New Users:       0
+   Returning Users: 0
+WARNING: Zero data - might be inactive or ID mismatch
+
+============================================================
+Verifying: MEDAN
+Expected Region: SUMATERA UTARA
+============================================================
+Data Retrieved:
+   Pageviews:       1,349
+   Sessions:        1,123
+   New Users:       556
+   Returning Users: 564
+Data looks consistent
+
+============================================================
+Verifying: MAKASSAR
+Expected Region: SULAWESI
+============================================================
+Data Retrieved:
+   Pageviews:       984
+   Sessions:        786
+   New Users:       304
+   Returning Users: 480
+Data looks consistent
+
+============================================================
+VERIFICATION SUMMARY
+============================================================
+Total Verified: 7
+With Data:      6 (85.7%)
+Zero Data:      1 (14.3%)
+
+Satkers with zero data:
+   - bandarlampung (LAMPUNG & BANTEN)
+
+Verification complete!
+
+Compare with Google Sheet:
+https://docs.google.com/spreadsheets/d/1adBiv_zSpTn2ZAzItFtwpNNwTz34U-zE1qjKeaUbQdE/edit

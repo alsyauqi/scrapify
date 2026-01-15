@@ -21,8 +21,8 @@ from typing import Optional, Dict, List, Any
 # CONFIGURATION
 # ============================================================================
 
-EMAIL = "admin@rri.go.id"
-PASSWORD = "!@#$ADMIN4daprri!@#$"
+EMAIL = ""
+PASSWORD = ""
 
 BASE_URL = "https://dap.rri.go.id"
 LOGIN_URL = f"{BASE_URL}/"
